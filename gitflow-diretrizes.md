@@ -174,3 +174,55 @@ git switch develop
 git merge --no-ff release/1.0.0 -m "chore: sincroniza ajustes da release/1.0.0 na develop"
 git branch -d release/1.0.0
 ```
+
+---
+
+### Atividade 6 — Correção Emergencial (Hotfix)
+
+**Branch:** `hotfix/1.0.1` (criada a partir de `main`)
+
+Após o lançamento da v1.0.0, foi identificado um bug crítico em produção: códigos de reserva digitados com espaços em branco causavam erro de "reserva não encontrada", impedindo o check-in do passageiro.
+
+O hotfix é criado diretamente da `main` (código em produção) para garantir que a correção não carregue código ainda em desenvolvimento que esteja na `develop`.
+
+**Bug corrigido:** `src/checkin.js` — `lerReserva()` não normalizava espaços antes de processar o código.
+
+**Commit realizado:**
+```
+fix(checkin): corrige falha ao processar codigo de reserva com espacos
+```
+
+**Comandos executados:**
+```bash
+git switch main
+git switch -c hotfix/1.0.1
+# correção aplicada em src/checkin.js
+git add src/checkin.js
+git commit -m "fix(checkin): corrige falha ao processar codigo de reserva com espacos"
+```
+
+---
+
+### Atividade 7 — Integração do Hotfix
+
+**Branch:** `main` e `develop`
+
+O hotfix é integrado em **ambas** as branches permanentes:
+
+1. **`main`** — para corrigir imediatamente o código em produção, com nova tag de versão `v1.0.1`
+2. **`develop`** — para garantir que o bug não reapareça nas próximas versões
+
+O PATCH version é incrementado de `1.0.0` para `1.0.1` de acordo com o Semantic Versioning.
+
+**Comandos executados:**
+```bash
+# Merge na main com nova tag
+git switch main
+git merge --no-ff hotfix/1.0.1 -m "fix: integra hotfix/1.0.1 na main — correcao critica de check-in"
+git tag -a v1.0.1 -m "fix: versao 1.0.1 — correcao critica no processamento de reservas"
+
+# Merge na develop para sincronizar a correção
+git switch develop
+git merge --no-ff hotfix/1.0.1 -m "fix: integra hotfix/1.0.1 na develop"
+git branch -d hotfix/1.0.1
+```
