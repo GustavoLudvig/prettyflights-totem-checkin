@@ -3,11 +3,12 @@
 const DOCUMENTOS_VALIDOS = ['CPF', 'PASSAPORTE', 'RG'];
 
 function lerReserva(codigo) {
-  if (!codigo || typeof codigo !== 'string') {
+  if (!codigo || typeof codigo !== 'string' || codigo.trim().length === 0) {
     throw new Error('Código de reserva inválido.');
   }
-  console.log(`Buscando reserva: ${codigo.toUpperCase()}`);
-  return { codigo: codigo.toUpperCase(), status: 'encontrada' };
+  const codigoNormalizado = codigo.trim().toUpperCase();
+  console.log(`Buscando reserva: ${codigoNormalizado}`);
+  return { codigo: codigoNormalizado, status: 'encontrada' };
 }
 
 function validarDocumento(tipo, numero) {
