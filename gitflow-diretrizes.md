@@ -98,3 +98,46 @@ A branch `develop` é a base de integração do projeto. Todo desenvolvimento no
 ```bash
 git switch -c develop
 ```
+
+---
+
+### Atividade 3 — Desenvolvimento de Feature
+
+**Branch:** `feature/checkin-tela` (criada a partir de `develop`)
+
+Desenvolvimento da funcionalidade principal do totem: a tela de check-in. Esta branch agrupa todos os commits relacionados a esta feature antes de integrá-la ao fluxo principal.
+
+Arquivos criados:
+- `src/checkin.js` — leitura de código de reserva e validação de documento do passageiro
+- `src/assento.js` — seleção e listagem de assentos disponíveis por classe
+
+**Commits realizados:**
+```
+feat(checkin): adiciona leitura e validacao de reserva no totem
+feat(assento): adiciona selecao e listagem de assentos disponiveis
+```
+
+**Comandos executados:**
+```bash
+git switch -c feature/checkin-tela
+# ... desenvolvimento ...
+git add src/checkin.js
+git commit -m "feat(checkin): adiciona leitura e validacao de reserva no totem"
+git add src/assento.js
+git commit -m "feat(assento): adiciona selecao e listagem de assentos disponiveis"
+```
+
+---
+
+### Atividade 4 — Integração da Feature na Develop
+
+**Branch:** `develop`
+
+Após a conclusão da feature, ela é integrada de volta à branch `develop` via merge sem fast-forward (`--no-ff`), preservando o histórico da branch de feature como uma unidade coesa.
+
+**Comandos executados:**
+```bash
+git switch develop
+git merge --no-ff feature/checkin-tela -m "feat: integra feature/checkin-tela na develop"
+git branch -d feature/checkin-tela
+```
