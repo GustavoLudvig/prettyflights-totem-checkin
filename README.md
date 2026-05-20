@@ -4,7 +4,7 @@ Módulo de software embarcado para o totem de check-in de passageiros da companh
 
 ## Versão
 
-`1.0.0`
+`1.0.0` — Lançamento inicial (Totem de Check-in)
 
 ## Funcionalidades
 
