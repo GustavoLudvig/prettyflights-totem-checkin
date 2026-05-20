@@ -1,0 +1,12 @@
+{
+  "name": "prettyflights-totem-checkin",
+  "version": "1.0.0",
+  "description": "Módulo do Totem de Check-in — PrettyFlights",
+  "main": "src/totem.js",
+  "scripts": {
+    "start": "node src/totem.js"
+  },
+  "keywords": ["checkin", "totem", "airline", "prettyflights"],
+  "author": "Gustavo Ludvig",
+  "license": "MIT"
+}
