@@ -141,3 +141,36 @@ git switch develop
 git merge --no-ff feature/checkin-tela -m "feat: integra feature/checkin-tela na develop"
 git branch -d feature/checkin-tela
 ```
+
+---
+
+### Atividade 5 — Criação da Release 1.0.0
+
+**Branch:** `release/1.0.0` (criada a partir de `develop`)
+
+A branch de release é usada para estabilizar a versão antes de ir para produção. Nela são feitos apenas ajustes finais: bump de versão, correções de última hora, atualização de changelogs. Nenhuma nova feature é adicionada aqui.
+
+Ajustes realizados:
+- Versão do `package.json` confirmada como `1.0.0`
+- Atualização do `README.md` com informações finais da versão
+
+**Comandos executados:**
+```bash
+git switch -c release/1.0.0
+# ajustes finais...
+git commit -m "release: prepara versao 1.0.0 para lancamento"
+```
+
+Após estabilização, a release é mergeada tanto na `main` quanto na `develop`:
+
+```bash
+# Merge na main (produção) com tag de versão
+git switch main
+git merge --no-ff release/1.0.0 -m "release: lanca versao 1.0.0 do Totem de Check-in"
+git tag -a v1.0.0 -m "release: versao 1.0.0 do Totem de Check-in PrettyFlights"
+
+# Merge de volta na develop para sincronizar ajustes
+git switch develop
+git merge --no-ff release/1.0.0 -m "chore: sincroniza ajustes da release/1.0.0 na develop"
+git branch -d release/1.0.0
+```
